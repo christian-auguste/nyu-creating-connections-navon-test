@@ -6,6 +6,7 @@ const test = {
     currentTarget: '',
     currentStimulus: null,
     startTime: null,
+    participantName: '',
 
     generateTrial() {
         // select one target letter randomly
@@ -76,12 +77,14 @@ const test = {
     // start test
     startTest() {
         this.isDemo = false;
+        const rawName = document.getElementById('participantName').value.trim();
+        this.participantName = rawName || 'unknown';
         this.totalTrials = parseInt(document.getElementById('trialCount').value);
         this.totalTrials = Math.min(Math.max(this.totalTrials, 5), 100);
-        
+
         this.currentTrial = 0;
         this.trialData = [];
-        
+
         display.showSection('test-area');
         display.resetResponseButtons();
         this.showTrial();
@@ -114,7 +117,7 @@ const test = {
             this.currentTrial++;
             this.showTrial();
         } else {
-            results.showResults(this.trialData);
+            results.showResults(this.trialData, this.participantName);
         }
     },
 
