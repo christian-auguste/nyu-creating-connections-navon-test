@@ -33,13 +33,55 @@ const results = {
         };
     },
 
+    generateCSV(trialData, participantName) {
+        const header = 'participant,trial,target,global_letter,local_letter,target_position,response,correct,reaction_time_s';
+        const rows = trialData.map(t =>
+            [
+                participantName,
+                t.trial,
+                t.target,
+                t.global,
+                t.local,
+                t.targetPosition,
+                t.response ? 'Yes' : 'No',
+                t.correct,
+                (t.reactionTime / 1000).toFixed(3)
+            ].join(',')
+        );
+        return [header, ...rows].join('\n');
+    },
+
+    downloadCSV(trialData, participantName) {
+        const csv = this.generateCSV(trialData, participantName);
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const timestamp =
+            `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}` +
+            `-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+        const safeName = participantName.replace(/[/\\?%*:|"<>]/g, '-');
+        const filename = `${safeName}_${timestamp}.csv`;
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+    },
+
     // show general stats
-    showResults(trialData) {
+    showResults(trialData, participantName) {
         const stats = this.calculateStats(trialData);
         display.showSection('results');
-        
+
         document.getElementById('results').innerHTML = `
             <h2>Test Results</h2>
+            <div class="button-container">
+                <button class="button download-btn"
+                    onclick="results.downloadCSV(test.trialData, test.participantName)">
+                    Download CSV
+                </button>
+            </div>
             <div class="summary-stats">
                 <h3>Overall</h3>
                 <p>Total Trials: ${trialData.length}</p>
