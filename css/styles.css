@@ -1,5 +1,6 @@
 body {
     font-family: Arial, sans-serif;
+    font-size: 18px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -24,7 +25,15 @@ body {
 
 .instructions h2 {
     color: #333;
+    font-size: 2rem;
     margin-bottom: 1.5rem;
+}
+
+.instructions p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    margin-bottom: 0.75rem;
+    color: #333;
 }
 
 .settings {
@@ -54,15 +63,16 @@ body {
     background-color: #4CAF50;
     border: none;
     color: white;
-    padding: 15px 30px;
+    padding: 20px 40px;
     text-align: center;
     display: inline-block;
-    font-size: 16px;
+    font-size: 20px;
+    font-weight: bold;
     margin: 4px 8px;
     cursor: pointer;
-    border-radius: 4px;
+    border-radius: 6px;
     transition: background-color 0.3s, transform 0.1s;
-    min-width: 160px;
+    min-width: 180px;
 }
 
 .button:hover {
@@ -103,11 +113,10 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 20px;
-    font-weight: 500;
-    height: 25px;
-    width: 25px;
-    color: #333;
+    font-size: 22px;
+    height: 28px;
+    width: 28px;
+    color: #222;
     font-weight: bold;
     line-height: 1;
     padding: 0;
