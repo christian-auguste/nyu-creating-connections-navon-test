@@ -42,13 +42,15 @@ const display = {
     },
 
     // show demo feedback
-    showDemoFeedback(correct) {
+    showDemoFeedback(correct, stimulus) {
         document.getElementById('target-info').innerHTML = `
             <div class="demo-instructions">
                 <h3>Demo Complete</h3>
                 <p>Your answer was ${correct ? 'correct!' : 'incorrect.'}</p>
-                <p>The large letter was 'S' made of small 'H's.</p>
-                <p>Since 'H' was present, the correct answer was "Yes".</p>
+                <p>The large letter was '${stimulus.global}' made of small
+                   '${stimulus.local}'s.</p>
+                <p>Since 'H' was ${stimulus.containsTarget ? 'present' : 'absent'},
+                   the correct answer was "${stimulus.containsTarget ? 'Yes' : 'No'}".</p>
                 <button class="button" onclick="test.returnToStart()">Return to Start</button>
             </div>
         `;

@@ -90,7 +90,7 @@ const test = {
 
         if (this.isDemo) {
             const correct = response === this.currentStimulus.containsTarget;
-            display.showDemoFeedback(correct);
+            display.showDemoFeedback(correct, this.currentStimulus);
             return;
         }
 
