@@ -29,6 +29,37 @@ const display = {
         document.getElementById('target-info').textContent = text;
     },
 
+    // show trial progress and current target letter
+    updateTrialInfo(trial, total, target) {
+        document.getElementById('target-info').innerHTML = `
+            <div class="trial-progress">Trial ${trial} of ${total}</div>
+            <div class="trial-target">Target: <span class="target-letter">${target}</span></div>
+        `;
+    },
+
+    // blank gap then show large animated target letter before figure appears
+    showTargetPrep(target, callback) {
+        const navonDisplay = document.getElementById('navon-display');
+        navonDisplay.innerHTML = '';
+        setTimeout(() => {
+            navonDisplay.innerHTML = `
+                <div class="target-prep">
+                    <div class="prep-label">Look for this letter:</div>
+                    <div class="prep-letter">${target}</div>
+                </div>
+            `;
+            setTimeout(callback, 2000);
+        }, 500);
+    },
+
+    disableButtons() {
+        document.querySelectorAll('#response-buttons .button').forEach(b => { b.disabled = true; });
+    },
+
+    enableButtons() {
+        document.querySelectorAll('#response-buttons .button').forEach(b => { b.disabled = false; });
+    },
+
     // show demo instructions
     showDemoInstructions() {
         document.getElementById('target-info').innerHTML = `

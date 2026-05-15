@@ -43,9 +43,13 @@ const test = {
 
     showTrial() {
         const stimulus = this.generateTrial();
-        display.updateTargetInfo(`Target letter: ${this.currentTarget}`);
-        display.createNavonFigure(stimulus.global, stimulus.local);
-        this.startTime = Date.now();
+        display.disableButtons();
+        display.updateTrialInfo(this.currentTrial + 1, this.totalTrials, this.currentTarget);
+        display.showTargetPrep(this.currentTarget, () => {
+            display.createNavonFigure(stimulus.global, stimulus.local);
+            display.enableButtons();
+            this.startTime = Date.now();
+        });
     },
 
     // start demo test
