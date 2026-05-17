@@ -60,6 +60,13 @@ body {
     font-size: 16px;
 }
 
+.input-error {
+    color: #c62828;
+    font-size: 0.95rem;
+    margin: 0.25rem 0 0;
+    font-weight: 600;
+}
+
 .button-container {
     display: flex;
     justify-content: center;

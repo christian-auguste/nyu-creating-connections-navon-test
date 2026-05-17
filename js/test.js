@@ -77,10 +77,23 @@ const test = {
     // start test
     startTest() {
         this.isDemo = false;
+        const raw = parseInt(document.getElementById('trialCount').value);
+        const errorEl = document.getElementById('trialCountError');
+        if (raw < 5) {
+            errorEl.textContent = 'Minimum is 5 trials. Please enter a number between 5 and 100.';
+            errorEl.style.display = 'block';
+            return;
+        }
+        if (raw > 100) {
+            errorEl.textContent = 'Maximum is 100 trials. Please enter a number between 5 and 100.';
+            errorEl.style.display = 'block';
+            return;
+        }
+        errorEl.style.display = 'none';
+
         const rawName = document.getElementById('participantName').value.trim();
         this.participantName = rawName || 'unknown';
-        this.totalTrials = parseInt(document.getElementById('trialCount').value);
-        this.totalTrials = Math.min(Math.max(this.totalTrials, 5), 100);
+        this.totalTrials = raw;
 
         this.currentTrial = 0;
         this.trialData = [];
