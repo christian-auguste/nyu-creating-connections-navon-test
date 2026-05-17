@@ -149,20 +149,21 @@ body {
 }
 
 .trial-progress {
-    font-size: 1rem;
-    font-weight: normal;
-    color: #666;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1565c0;
     margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
 }
 
 .trial-target {
     font-size: 1.6rem;
     font-weight: bold;
-    color: #1565c0;
+    color: #333;
 }
 
 .target-letter {
-    font-size: 2rem;
+    font-size: 2.2rem;
     color: #c62828;
     font-weight: 900;
 }
